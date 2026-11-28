@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Begleit-App: Winterfeuchte Subtropen</title>
+<style>
+:root{--navy:#0B3C5D;--deep:#12507A;--sea:#2B5FA8;--sand:#F4F8FA;--sand2:#E6F0F3;--paper:#FFFFFF;--terra:#E4572E;--sun:#F4C430;--olive:#1B7F8C;--soft:#5A727A;--line:#D3E1E6;--ok:#2F7D4A;--bad:#C4391D}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sand);color:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 0 48px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--sand);padding:14px 16px 12px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(15,42,61,.25)}
+header small{display:block;color:var(--sun);font-weight:700;font-size:13px}
+header h1{margin:2px 0 0;font-size:21px;line-height:1.15}
+.tabs{display:flex;gap:8px;margin-top:10px}
+.tabs button{flex:1;border:2px solid var(--sea);background:transparent;color:var(--sand);border-radius:12px;padding:9px 4px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.tabs button.on{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.card{margin:16px 16px 0;background:var(--paper);border:0;border-radius:20px;padding:18px;box-shadow:0 3px 14px rgba(11,60,93,.13)}
+h2{font-size:25px;line-height:1.2;margin:8px 0 12px}
+p{line-height:1.5;font-size:18px;margin:0 0 10px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:#fff}
+.c0{background:var(--navy)}.c1{background:var(--olive)}.c2{background:var(--terra)}.c3{background:var(--sea)}
+ul.sum{margin:0;padding-left:22px;font-size:19px;line-height:1.45}
+ul.sum li{margin:0 0 10px}
+.merke{margin-top:14px;background:var(--navy);color:var(--sand);border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.4}
+.merke b{color:var(--sun)}
+.terms{margin-top:14px;font-size:15px;color:var(--soft)}
+.terms button{margin:6px 6px 0 0;border:2px solid var(--sea);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.nav{display:flex;gap:10px;margin:16px 16px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:700;font-size:18px;background:var(--terra);color:#fff;cursor:pointer}
+.btn.alt{background:var(--navy);margin-top:10px}
+.nav .btn{margin:0;background:var(--navy)}
+.nav .btn.nx{flex:2;background:var(--terra)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 16px 0}
+.dot{width:34px;height:34px;border-radius:50%;border:0;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;opacity:.5}
+.dot.on{opacity:1;outline:3px solid var(--navy);outline-offset:2px}
+input[type=text]{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:18px;background:#fff;color:#0B3C5D;-webkit-text-fill-color:#0B3C5D;caret-color:#0B3C5D;margin:6px 0 10px}
+dl{margin:0}dt{font-weight:700;color:var(--terra);margin-top:16px;font-size:19px}dd{margin:3px 0 0;font-size:17px;line-height:1.45}
+dt.hl,dt.hl+dd{background:#FFF3C4;border-radius:8px}
+.lock{text-align:center}
+.lock .big{font-size:54px;line-height:1}
+.err{color:var(--bad);font-weight:700;min-height:24px}
+.round{display:block;width:100%;text-align:left;margin:0 0 10px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:14px 16px;font:inherit;cursor:pointer;color:var(--navy)}
+.round b{display:block;font-size:19px}.round span{font-size:15px;color:var(--soft)}
+.round i{float:right;font-style:normal;font-weight:700;color:var(--olive)}
+.round.r0{border-left:10px solid var(--olive)}.round.r1{border-left:10px solid var(--terra)}.round.r2{border-left:10px solid var(--sea)}.round.all{border-left:10px solid var(--navy)}
+.qm{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-bottom:8px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--terra);width:0;transition:width .3s}
+.q{font-size:21px;font-weight:700;line-height:1.35;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:14px;font:inherit;font-size:18px;line-height:1.35;cursor:pointer;color:var(--navy)}
+.opt.ok{background:#E3F1E4;border-color:var(--ok)}.opt.bad{background:#F8E1DC;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--sand2);font-size:17px;line-height:1.45}
+.fb b{display:block;margin-bottom:4px}
+.score{font-size:54px;font-weight:700;color:var(--terra);line-height:1;margin-bottom:8px}
+.res{display:flex;justify-content:space-between;border-top:2px solid var(--line);padding:10px 0;font-size:17px}
+#tbar{display:none;position:sticky;top:0;z-index:5;margin:10px 0 0;border-radius:14px;padding:10px 14px;background:var(--sun);color:var(--navy);font-weight:700;font-size:17px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#tbar.low{background:var(--terra);color:#fff}
+.big2{font-size:64px;font-weight:800;line-height:1.1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <small>Geographie Q3 · Begleit-App zur Präsentation</small>
+  <h1>Das Nutzungspotenzial der winterfeuchten Subtropen</h1>
+  <div class="tabs"><button id="t0" class="on">Folien</button><button id="t1">Glossar</button><button id="t2">Quiz</button></div>
+</header>
+<div id="tbar" role="timer" aria-live="off"></div>
+<div id="app"></div>
+</div>
+
+<script>
+var CODE = "karla";
+var SEC = [["Einstieg","c0"],["Naturraum","c1"],["Degradation","c2"],["Karla-See","c3"],["Schluss","c0"]];
+var SL = [
+ {s:0,t:"Titel",b:["Thema: Das Nutzungspotenzial der winterfeuchten Subtropen","Beispielraum ist der Mittelmeerraum","Drei Teile: Naturraum, Degradation, Fallbeispiel Karla-See"],m:"Leitfrage: Was kann man im Mittelmeerraum nutzen, und wo liegen die Grenzen?",g:[]},
+ {s:0,t:"Was bedeutet unser Thema?",b:["Subtropen: Klimazone zwischen den Tropen und der gemäßigten Zone","Winterfeucht: Der Regen fällt im Winter, der Sommer ist heiß und trocken","Nutzungspotenzial: Möglichkeiten der Nutzung eines Raumes und ihre Grenzen"],m:"Winterfeucht heißt: Winterregen und Sommertrockenheit.",g:["Subtropen","Winterfeuchte Subtropen","Nutzungspotenzial"]},
+ {s:0,t:"Gliederung",b:["Naturraum: Klima und Pflanzen","Degradation: Übernutzung und Bodenerosion","Fallbeispiel Karla-See","Danach: Quiz"],m:"Ablauf: Naturraum, Degradation, Karla-See, Quiz.",g:[]},
+ {s:1,t:"Naturraum: Klima und Vegetation",b:["Frage: Wodurch wird der Mittelmeerraum nutzbar, und wo liegen die Grenzen?","Materialien: M7 Klima, M8 Anpassung der Pflanzen"],m:"Klima und Pflanzen sind die Grundlage jeder Nutzung.",g:[]},
+ {s:1,t:"M7 · Winterfeucht und sommertrocken: das Klima",b:["Winter: Regen. Sommer: trocken (gelbe Fläche im Klimadiagramm)","Der Niederschlag nimmt nach Süden ab: Mailand 1082 mm, Rom 874 mm, Tripolis 298 mm","Ursache: Im Sommer Hochdruckgürtel, im Winter Westwindzone mit Tiefdruckgebieten","Regionalwinde: Schirokko warm, Mistral kalt","Der Ölbaum wächst fast nur in diesem Klimagürtel"],m:"Potenzial durch milde, regenreiche Winter. Grenze: fehlendes Wasser im Sommer.",g:["Hochdruckgürtel","Westwindzone","Regionalwinde","Ölbaum"]},
+ {s:1,t:"M8 · Pflanzen passen sich dem Mittelmeerklima an",b:["Das Klima zwingt die Pflanzen zur Anpassung","Wasser speichern: Krokus (unterirdisch), Feigenkaktus (Stamm), Agave (Blatt)","Verdunstung bremsen: kleine Blätter, Schutzüberzug, Haarfilz, Dornen, ätherische Öle","Trockenzeit überstehen: immergrünes Hartlaub oder einjährige Pflanzen wie Hartweizen"],m:"Der Mensch nutzt diese angepassten Pflanzen als Dauerkulturen: Ölbaum, Wein, Korkeiche.",g:["Hartlaubgewächse","Dauerkultur"]},
+ {s:1,t:"Zwischenfazit Naturraum",b:["Potenzial: milde, regenreiche Winter und angepasste Pflanzen","Grenze: Wasser im Sommer, Süden und Inland sind trockener","Die natürliche Vegetation ist die Grundlage der Nutzung"],m:"Gutes Potenzial, begrenzt durch das Wasser.",g:[]},
+ {s:2,t:"Degradation und Bodenerosion",b:["Frage: Was geschieht, wenn der Mensch die Vegetation übernutzt?","Materialien: M5 Degradationsphasen, M3 Niederschlag und Bodenabtrag"],m:"Zerstörte Vegetation bedeutet Verlust von Boden.",g:[]},
+ {s:2,t:"M5 · Vom Hartlaubwald zum Ödland",b:["Stufen: Hartlaubwald, hohe Macchie, niedere Macchie, Garrigue, Felsheide, Ödland","Ursachen: Rodung, Raubbau, Brennholz, Waldbrände, Überweidung, Abbrennen","Rückweg: Nutzungsstopp, natürliche Regeneration, Aufforstung","Mit jeder Stufe wird der Rückweg schwieriger"],m:"Am Ende steht Ödland, die Entwicklung ist kaum noch umkehrbar.",g:["Degradation","Macchie","Garrigue","Sukzession","Aufforstung","Desertifikation"]},
+ {s:2,t:"M3 · Je weniger Vegetation, desto mehr Bodenabtrag",b:["Je weniger Vegetation, desto mehr Bodenabtrag","Ab etwa 60 % Bedeckung gibt es kaum noch Abtrag","Starkregen: unter etwa 20 % Bedeckung extreme Abträge","Landregen: gleichmäßiger Rückgang, bei 40 % Bedeckung mehr Abtrag als bei Starkregen","Splash-Wirkung: Tropfen zerschlagen Bodenkrümel, Poren verstopfen, Wasser fließt oberflächlich ab"],m:"Vegetation schützt den Boden: Das Blätterdach bremst die Tropfen, die Wurzeln halten ihn fest.",g:["Bodenabtrag","Vegetationsbedeckungsgrad","Splash-Wirkung","Oberflächenabfluss"]},
+ {s:2,t:"Zwischenfazit Übernutzung",b:["Kette: Rodung, weniger Vegetation, Bodenabtrag, Ödland","Folgen fürs Klima: weniger Verdunstung, Grundwasser sinkt, Sommer werden heißer","Versiegelung durch Siedlungen und Straßen verstärkt das","Am Ende ist die Regeneration der Pflanzen unmöglich"],m:"Übernutzung zerstört das Potenzial.",g:["Versiegelung","Sukzession"]},
+ {s:3,t:"Fallbeispiel Karla-See",b:["Ort: Thessalien in Mittelgriechenland","Materialien: M2 Karte der Region, M4 Wirkungsschema der Entwässerung"],m:"Ein Beispiel, wie Eingriffe eine ganze Region verändern.",g:[]},
+ {s:3,t:"M2 · Lage: Thessalien und das Karla-See-Becken",b:["Lage: Griechenland, Region Thessalien, Thessalische Ebene südlich von Larissa, am Fuß des Peliongebirges","Der See wurde von Regen- und Schmelzwasser gespeist und bedeckte fast ein Drittel der Ebene","Probleme: Hochwasser, später Sümpfe und Malaria","1962 war der See über einen Tunnel ins Meer vollständig entwässert"],m:"Der Karla-See lag südlich von Larissa in Thessalien.",g:[]},
+ {s:3,t:"M4 · Wirkungsschema: Folgen der Entwässerung",b:["Positiv: Malaria gebannt, neues Ackerland","EU-Subventionen (1970er) führten zu Baumwolle in Monokultur, Griechenland wurde größter Baumwollproduzent Europas","Bewässerung senkte das Grundwasser, Meerwasser drang ein, der Seegrund versalzte","Nitrat und Pflanzenschutzmittel belasteten Böden und Grundwasser","2000er: Subventionen abgebaut, Konkurrenzfähigkeit verloren"],m:"Kurzfristiger Nutzen, langfristig große Schäden: keine nachhaltige Nutzung.",g:["Monokultur","Versalzung"]},
+ {s:3,t:"Die Rückkehr des Sees",b:["Wiederherstellung in den 1980ern beschlossen, Vorarbeiten ab 1988","Heute etwa 50 km² (früher 180 km²), 250 Mio. €, fast die Hälfte von der EU, etwa 2 m tief","Ziele: Feuchtgebiet, Grundwasser und Trinkwasser sichern, Wasserreservoir, Tourismus","Offene Frage: Nitrat von den Feldern kann Algen fördern"],m:"Nachhaltig heißt zum Beispiel Tröpfchenbewässerung und angepasste Anbaumethoden.",g:["Tröpfchenbewässerung"]},
+ {s:4,t:"Fazit",b:["Potenzial: Winterregen und angepasste Dauerkulturen","Gefährdung: Rodung, Überweidung, Bodenabtrag, Monokultur, Wasserverbrauch","Lösung: Vegetation schützen, Wasser sparen, Landschaften wiederherstellen"],m:"Nutzen ja, aber so, dass die Grundlage der Nutzung erhalten bleibt.",g:[]},
+ {s:4,t:"Materialien und Quellen",b:["M7 Das Klima des europäischen Mittelmeerraums","M8 Die Anpassung der Pflanzen an das Mittelmeerklima","M5 Degradationsphasen der Vegetation im Mittelmeerraum","M3 Niederschlag und Bodenabtrag, M6 Splash-Wirkung","M2 Region Thessali mit dem Karla-See-Becken","M4 Wirkungsschema „Entwässerung des Karla-Sees“","Schulbuch Kapitel 4.4 „Das Nutzungspotenzial der winterfeuchten Subtropen“"],m:"Abbildungen © Westermann / Schroedel",g:[]}
+];
+
+var TERMS = {
+ "Aufforstung":"Neupflanzung von Wald. Auf stark degradierten Flächen ist sie sehr schwierig.",
+ "Bodenabtrag":"Abtragen des Bodens durch Wasser (Bodenerosion), besonders bei wenig Vegetation und bei Starkregen.",
+ "Dauerkultur":"Pflanzen, die viele Jahre auf derselben Fläche stehen und immer wieder Ertrag bringen, zum Beispiel Ölbaum, Wein und Korkeiche.",
+ "Degradation":"Schrittweise Zerstörung der ursprünglichen Vegetation durch den Menschen, mit Veränderung der Artenzusammensetzung.",
+ "Desertifikation":"Wüstenbildung, hier durch Übernutzung und Bodenabtrag.",
+ "Garrigue":"Niedrige Strauchformation aus kleinen Büschen und Gräsern. Spätere Degradationsstufe nach der Macchie.",
+ "Hartlaubgewächse":"Immergrüne, trockenheitsresistente Pflanzen mit kleinen, harten Blättern, zum Beispiel Ölbaum, Steineiche, Korkeiche.",
+ "Hochdruckgürtel":"Zone mit absinkender, trockener Luft. Er bestimmt im Sommer das Wetter im Mittelmeerraum und macht ihn trocken.",
+ "Macchie":"Mannshohes Gebüsch mit lichten Stellen. Entsteht auf ehemaligen Waldflächen.",
+ "Monokultur":"Großflächiger Anbau nur einer Nutzpflanze, zum Beispiel Baumwolle in Thessalien.",
+ "Nutzungspotenzial":"Möglichkeiten, die ein Raum dem Menschen durch Klima, Relief, Boden und Wasser für Nutzung bietet, und wie weit sie ohne Schäden genutzt werden können.",
+ "Oberflächenabfluss":"Wasser, das über die Oberfläche abfließt, statt zu versickern. Er nimmt zu, wenn Poren verstopfen.",
+ "Regionalwinde":"Örtlich begrenzte Winde, zum Beispiel der warme Schirokko und der kalte Mistral im Mittelmeerraum.",
+ "Splash-Wirkung":"Aufprallende Regentropfen zerschlagen Bodenaggregate. Bruchstücke verstopfen die Poren, die Versickerung nimmt ab.",
+ "Subtropen":"Klimazone zwischen den Tropen und der gemäßigten Zone, warm bis heiß, die Winter sind meist mild.",
+ "Sukzession":"Natürliche Abfolge der Pflanzenentwicklung (Wiederbesiedlung). Bei schwerer Degradation kann sie unmöglich werden.",
+ "Tröpfchenbewässerung":"Sparsame Bewässerung: Über Schläuche mit kleinen Öffnungen gelangt gezielt wenig Wasser direkt an die Pflanze.",
+ "Vegetationsbedeckungsgrad":"Anteil der Bodenfläche, der von Pflanzen bedeckt ist, in Prozent.",
+ "Versalzung":"Anreicherung von Salz im Boden, zum Beispiel am ehemaligen Seegrund des Karla-Sees.",
+ "Versiegelung":"Abdecken des Bodens durch Gebäude und Straßen. Regenwasser kann nicht mehr versickern.",
+ "Westwindzone":"Zone der außertropischen Westwinde mit wandernden Tiefdruckgebieten. Sie bringt dem Mittelmeerraum im Winter den Regen.",
+ "Winterfeuchte Subtropen":"Subtropisches Klima mit Regen im Winter und trockenen, heißen Sommern, zum Beispiel der Mittelmeerraum.",
+ "Ölbaum":"Typischer Hartlaubbaum. Braucht warmes Klima ohne Frost unter minus 10 Grad, hat tiefe Wurzeln und kleine, schmale Blätter. Zeigt die Verbreitung der winterfeuchten Subtropen.",
+ "Agave":"Pflanze, die Wasser im Blatt speichert. Gehört zu den Wasserspeichern der Trockenheit.",
+ "Feigenkaktus":"Pflanze, die Wasser oberirdisch im Stamm speichert, so übersteht sie die Trockenzeit.",
+ "Krokus":"Pflanze, die Wasser unterirdisch speichert und so die trockene Jahreszeit überdauert.",
+ "Korkeiche":"Immergrüner Hartlaubbaum mit Schutzüberzug (Kork). Wird als Dauerkultur genutzt.",
+ "Steineiche":"Hartlaubbaum mit Dornen an den Blättern (Verdornung) als Schutz vor Verdunstung.",
+ "Pinie":"Baum mit schirmförmiger Krone, typisch für den Mittelmeerraum.",
+ "Zypresse":"Baum mit sehr kleinen Blättern. Kleine Blätter verringern die Verdunstung.",
+ "Lavendel":"Pflanze mit Haarfilz auf den Blättern. Der Filz schützt vor Verdunstung.",
+ "Thymian":"Pflanze mit ätherischen Ölen, die die Verdunstung bremsen.",
+ "Haarfilz":"Dichte feine Behaarung auf Blättern, schützt vor Verdunstung.",
+ "Verdornung":"Umbildung von Blättern zu Dornen, verringert die Verdunstung.",
+ "Ätherische Öle":"Duftstoffe in Pflanzen (zum Beispiel Thymian), die die Verdunstung bremsen.",
+ "Verdunstungsschutz":"Anpassung von Pflanzen, die Wasserverlust verringert: kleine Blätter, Schutzüberzug, Haarfilz, Dornen, ätherische Öle.",
+ "Wasserspeicherung":"Anpassung von Pflanzen: Wasser wird unterirdisch (Krokus) oder in Stamm und Blatt (Feigenkaktus, Agave) gespeichert.",
+ "Vegetationsruhe":"Zeit, in der Pflanzen kaum wachsen, im Mittelmeerraum im trockenen Sommer.",
+ "Vegetationszeit":"Zeitraum im Jahr, in dem Pflanzen wachsen können. Im Mittelmeerraum ist sie durch Trockenheit und leichte Kälte zweimal unterbrochen.",
+ "Einjährige Pflanzen":"Pflanzen, die nur eine Vegetationsperiode leben und die Trockenzeit als Samen überstehen, zum Beispiel Hartweizen.",
+ "Immergrün":"Pflanzen, die ihre Blätter das ganze Jahr behalten. Sie können bei kurzen Feuchtezeiten sofort Stoffe produzieren.",
+ "Anpassung":"Besondere Eigenschaften von Pflanzen, mit denen sie in ihrem Klima überleben, zum Beispiel bei Wassermangel.",
+ "Mediterran":"Zum Mittelmeerraum gehörend, mit Winterregen und trockenen Sommern.",
+ "Mittelmeerraum":"Gebiet rund um das Mittelmeer, Beispielraum der winterfeuchten Subtropen.",
+ "Klimadiagramm":"Zeigt Temperatur (Linie) und Niederschlag (Säulen) über das Jahr. Trockenzeiten sind oft gelb markiert.",
+ "Niederschlag":"Wasser, das aus der Luft fällt, zum Beispiel Regen. Wird in Millimetern (mm) gemessen.",
+ "Jahresmitteltemperatur":"Durchschnittstemperatur über das ganze Jahr.",
+ "Trockenzeit":"Zeit im Jahr mit wenig oder keinem Regen, im Mittelmeerraum der Sommer.",
+ "Sommerdürre":"Lange Trockenheit im Sommer. Sie ist die wichtigste Grenze der Nutzung im Mittelmeerraum.",
+ "Tiefdruckgebiet":"Gebiet mit niedrigem Luftdruck, das Wolken und Regen bringt. Im Winter ziehen sie über den Mittelmeerraum.",
+ "Schirokko":"Warmer Regionalwind im Mittelmeerraum.",
+ "Mistral":"Kalter Regionalwind im Mittelmeerraum.",
+ "Relief":"Höhenformen der Erdoberfläche, zum Beispiel Berge und Ebenen.",
+ "Buschwald":"Frühe Degradationsstufe: Aus dem Hartlaubwald wird niedrigerer Wald mit Büschen.",
+ "Felsheide":"Späte Degradationsstufe mit sehr wenig Bewuchs, vor dem Ödland.",
+ "Ödland":"Letzte Degradationsstufe: kaum noch Pflanzen, kein Boden mehr. Aufforstung ist sehr schwierig.",
+ "Hartlaubwald":"Natürlicher Wald im Mittelmeerraum aus Hartlaubgewächsen. Ausgangspunkt der Degradation.",
+ "Rodung":"Abholzen von Wald, zum Beispiel für Ackerland, Siedlungen oder Brennholz.",
+ "Raubbau":"Übermäßige Nutzung, bei der mehr entnommen wird, als nachwächst, zum Beispiel Holz für Brennholz, Häuser und Schiffe.",
+ "Überweidung":"Zu viele Tiere fressen die Pflanzen ab, sodass sich die Vegetation nicht erholen kann.",
+ "Brachland":"Landwirtschaftliche Fläche, die nicht bewirtschaftet wird. Auch sie kann zu Bodenabtrag führen.",
+ "Regeneration":"Natürliche Erholung der Vegetation, wenn die Nutzung gestoppt wird. Bei starker Degradation ist sie unmöglich.",
+ "Irreversibel":"Nicht umkehrbar. Beim Ödland ist die Entwicklung irreversibel.",
+ "Humus":"Fruchtbare, pflanzliche Schicht im Boden. Winterregen und Platzregen spülen sie ab.",
+ "Bodenerosion":"Abtragung des Bodens durch Wasser oder Wind, besonders ohne schützende Pflanzen.",
+ "Bodenaggregate":"Kleine Bodenkrümel, die der Boden durch Pflanzenwurzeln und Humus bildet. Regentropfen zerschlagen sie.",
+ "Starkregen":"Viel Regen in kurzer Zeit. Führt auf wenig bewachsenem Boden zu extremem Bodenabtrag.",
+ "Landregen":"Lang anhaltender, gleichmäßiger Regen (Dauerregen).",
+ "Grundwasser":"Wasser, das im Untergrund in Hohlräumen von Gestein und Boden steht.",
+ "Grundwasserspiegel":"Höhe des Grundwassers. Er sinkt, wenn mehr entnommen wird, als nachfließt.",
+ "Grundwasserleiter":"Gesteinsschicht, die Grundwasser speichert und weiterleitet.",
+ "Bewässerung":"Künstliche Wasserzufuhr für Felder. Zu viel Bewässerung senkt den Grundwasserspiegel.",
+ "Entwässerung":"Ableiten von Wasser, zum Beispiel beim Karla-See über einen Tunnel ins Meer.",
+ "Nitrat":"Stickstoffverbindung aus Dünger. Belastet Böden und Grundwasser und fördert Algenwachstum.",
+ "Pflanzenschutzmittel":"Chemische Stoffe gegen Schädlinge. Können Boden und Grundwasser belasten.",
+ "Subvention":"Finanzielle Unterstützung durch den Staat oder die EU, zum Beispiel für den Baumwollanbau.",
+ "EU-Agrarpolitik":"Landwirtschaftspolitik der EU. In den 1970er-Jahren förderte sie den Baumwollanbau in Griechenland.",
+ "Konkurrenzfähigkeit":"Fähigkeit, sich gegen andere Anbieter auf dem Markt zu behaupten. Sie ging nach dem Ende der Subventionen verloren.",
+ "Ökosystem":"Zusammenspiel von Lebewesen und ihrem Lebensraum, zum Beispiel ein See mit Pflanzen und Tieren.",
+ "Feuchtgebiet":"Gebiet mit viel Wasser im Boden, Lebensraum für viele Pflanzen und Tiere. Ziel am neuen Karla-See.",
+ "Süßwasserreservoir":"Speicher für Süßwasser, zum Beispiel für die Bewässerung.",
+ "Nachhaltigkeit":"Nutzung so, dass die Grundlage der Nutzung erhalten bleibt. Zum Beispiel Tröpfchenbewässerung.",
+ "Malaria":"Krankheit, die Mücken übertragen. Sie brüteten in den Sümpfen am sinkenden Karla-See.",
+ "Meerwasser":"Salziges Wasser. Drang durch den sinkenden Grundwasserspiegel in die Grundwasserleiter ein.",
+ "Thessalien":"Region in Mittelgriechenland mit der Thessalischen Ebene und dem Karla-See.",
+ "Thessalische Ebene":"Große Ebene in Thessalien südlich von Larissa. Dort lag der Karla-See.",
+ "Karla-See":"See in Thessalien, 1962 trockengelegt und später teilweise wiederhergestellt (heute ca. 50 km²).",
+ "Pinios":"Fluss in Thessalien. Sein Wasser wird in den neuen Karla-See geleitet.",
+ "Peliongebirge":"Gebirge östlich der Thessalischen Ebene. Sein Regen- und Schmelzwasser speiste den Karla-See.",
+ "Einzugsgebiet":"Fläche, aus der alle Flüsse und Bäche in einen Fluss oder See fließen.",
+ "Wirkungsschema":"Diagramm, das Ursachen und Folgen mit Pfeilen verbindet, zum Beispiel M4 zur Entwässerung.",
+ "Beschreiben":"Operator: Merkmale und Zahlen eines Materials mit eigenen Worten wiedergeben.",
+ "Erklären":"Operator: Ursachen und Zusammenhänge darstellen, also zeigen, warum etwas so ist.",
+ "Beurteilen":"Operator: ein begründetes Urteil fällen, zum Beispiel ob eine Nutzung nachhaltig ist.",
+ "Vergleichen":"Operator: Gemeinsamkeiten und Unterschiede herausarbeiten.",
+ "Verorten":"Operator: einen Ort räumlich einordnen, zum Beispiel Land, Region, Nähe zu Städten und Gebirgen."
+};
+
+var ROUNDS = [
+ {name:"Runde 1: Thema und Naturraum", sub:"Begriffe, Klima und Pflanzen", qs:[
+  {q:"Was bedeutet „winterfeucht“?", a:"Der Regen fällt im Winter, der Sommer ist trocken", w:["Der Regen fällt im Sommer, der Winter ist trocken","Es regnet das ganze Jahr gleich viel","Im Winter schneit es immer"], e:"Winterfeuchte Subtropen haben Winterregen und trockene, heiße Sommer."},
+  {q:"Wann fällt im Mittelmeerraum der meiste Regen?", a:"Im Winter", w:["Im Sommer","Gleichmäßig über das ganze Jahr","Nur im Herbst"], e:"Im Winter liegt der Raum in der Westwindzone, wandernde Tiefdruckgebiete bringen Regen."},
+  {q:"Warum ist der Sommer im Mittelmeerraum trocken?", a:"Der subtropische Hochdruckgürtel bestimmt das Wetter", w:["Die Tiefdruckgebiete ziehen über das Gebirge","Es gibt im Sommer keine Verdunstung","Der Mistral bringt trockene Polarluft"], e:"Im Sommer liegt der Raum im Einfluss des Hochdruckgürtels: absinkende Luft, kaum Regen."},
+  {q:"Welche Stadt hat in M7 den geringsten Jahresniederschlag?", a:"Tripolis (298 mm)", w:["Mailand (1082 mm)","Rom (874 mm)","Samos (715 mm)"], e:"Der Niederschlag nimmt von Norden nach Süden ab: Mailand 1082 mm, Rom 874 mm, Tripolis nur 298 mm."},
+  {q:"Was sind Hartlaubgewächse?", a:"Immergrüne Pflanzen mit kleinen, harten Blättern, die wenig Wasser verdunsten", w:["Pflanzen, die im Sommer ihre Blätter abwerfen","Pflanzen, die nur im Winter wachsen","Pflanzen mit besonders großen Blättern"], e:"Hartlaubgewächse wie der Ölbaum sind an Sommertrockenheit angepasst."},
+  {q:"Wie speichert der Feigenkaktus Wasser?", a:"Im Stamm", w:["Im Blatt","Unterirdisch in der Wurzelknolle","In einem Haarfilz"], e:"Der Feigenkaktus speichert Wasser im Stamm, die Agave im Blatt, der Krokus unterirdisch."},
+  {q:"Was ist mit „Nutzungspotenzial“ gemeint?", a:"Die Möglichkeiten, die ein Raum für Nutzung durch den Menschen bietet", w:["Die Zahl der Einwohner eines Raumes","Die Höhe der Steuern in einer Region","Die Größe eines Sees"], e:"Klima, Relief, Boden und Wasser bestimmen, wie ein Raum genutzt werden kann und wo die Grenzen liegen."}
+ ]},
+ {name:"Runde 2: Degradation", sub:"Übernutzung und Bodenerosion", qs:[
+  {q:"Was steht am Ende der Degradationsphasen (M5)?", a:"Ödland", w:["Hartlaubwald","Macchie","Garrigue"], e:"Die Reihenfolge: Hartlaubwald, Macchie, Garrigue, Felsheide, Ödland."},
+  {q:"Welche Maßnahme gehört NICHT zu den Ursachen der Degradation?", a:"Aufforstung", w:["Rodung für Schiffe und Häuser","Überweidung","Waldbrände"], e:"Aufforstung ist ein Rückweg. Ursachen sind Rodung, Raubbau, Brennholz, Überweidung und Waldbrände."},
+  {q:"Was zeigt M3 bei Starkregen und weniger als 20 % Vegetationsbedeckung?", a:"Sehr hohen Bodenabtrag, fast 100 %", w:["Kaum Bodenabtrag","Genau 50 % Abtrag","Der Abtrag ist bei Landregen immer höher"], e:"Die Starkregen-Kurve steigt unter etwa 20 % Bedeckung steil bis nahe 100 %. Ab etwa 60 % Bedeckung gibt es kaum noch Abtrag."},
+  {q:"Was passiert bei der Splash-Wirkung (M6)?", a:"Tropfen zerschlagen Bodenkrümel, Poren verstopfen, das Wasser fließt oberflächlich ab", w:["Die Tropfen verdunsten sofort","Der Boden saugt mehr Wasser auf","Die Wurzeln halten den Boden fester"], e:"Dadurch nimmt die Versickerung ab und der Oberflächenabfluss zu."},
+  {q:"Welche Folge hat die Entwaldung für das lokale Klima?", a:"Weniger Verdunstung, der Grundwasserspiegel sinkt, es wird im Sommer heißer", w:["Mehr Regen durch stärkere Verdunstung","Kühlere Sommer durch mehr Sonne","Der Grundwasserspiegel steigt"], e:"Es fehlt die Transpiration, die Luftfeuchtigkeit nimmt ab und die Einstrahlung steigt."}
+ ]},
+ {name:"Runde 3: Karla-See", sub:"Fallbeispiel Thessalien", qs:[
+  {q:"Wo liegt der Karla-See?", a:"In Thessalien (Mittelgriechenland), südlich von Larissa", w:["Auf Kreta","Auf der Peloponnes, südlich von Athen","In Nordgriechenland an der Grenze zu Bulgarien"], e:"Der See liegt in der Thessalischen Ebene südlich von Larissa, am Fuß des Peliongebirges."},
+  {q:"Warum wurde der Karla-See entwässert?", a:"Hochwasser und Malaria durch Sümpfe", w:["Um Platz für eine Stadt zu schaffen","Weil er salzig war","Um Fischerei zu fördern"], e:"Hochwasser zerstörten Siedlungen und Äcker, in den Sümpfen brüteten Mücken, Malaria breitete sich aus."},
+  {q:"Was wurde auf dem trockengelegten Land vor allem angebaut?", a:"Baumwolle in Monokultur", w:["Oliven","Wein","Weizen in Mischkultur"], e:"Mit EU-Subventionen wurde Griechenland größter Baumwollproduzent Europas."},
+  {q:"Welche Folge hatte die starke Bewässerung?", a:"Der Grundwasserspiegel sank, Meerwasser drang ein", w:["Der Grundwasserspiegel stieg","Der See füllte sich von selbst","Die Böden wurden fruchtbarer"], e:"Das führte auch zur Versalzung des ehemaligen Seegrundes."},
+  {q:"Was ist ein Beispiel für nachhaltige Bewässerung?", a:"Tröpfchenbewässerung", w:["Fluten der Felder","Grundwasser aus großen Tiefen anzapfen","Mehr Baumwolle anbauen"], e:"Dabei wird gezielt wenig Wasser direkt an die Pflanze abgegeben."}
+ ]}
+];
+
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function clear(){ var a = $("app"); a.innerHTML = ""; return a; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var tabEls = [$("t0"), $("t1"), $("t2")];
+var REVIEW_MS = 120000;
+var ATT = [];
+var idx = 0, phase = "locked", endAt = 0, best = {}, S = null, tab = 0, timer = null;
+try { ATT = JSON.parse(localStorage.getItem("bg-att") || "[]") || []; } catch(e) { ATT = []; }
+try { phase = localStorage.getItem("bg-phase") || "locked"; endAt = +localStorage.getItem("bg-end") || 0; best = JSON.parse(localStorage.getItem("bg-best") || "{}") || {}; } catch(e) {}
+function setTab(n){ tab = n; tabEls.forEach(function(b, i){ b.className = i === n ? "on" : ""; }); }
+if (phase === "review" && Date.now() >= endAt) phase = "quiz";
+if (phase !== "locked" && phase !== "review" && phase !== "quiz") phase = "locked";
+function savePhase(){ try { localStorage.setItem("bg-phase", phase); localStorage.setItem("bg-end", String(endAt)); } catch(e) {} }
+function updateLock(){
+  tabEls[0].textContent = phase === "quiz" ? "Folien 🔒" : "Folien";
+  tabEls[1].textContent = phase === "quiz" ? "Glossar 🔒" : "Glossar";
+  tabEls[2].textContent = phase === "quiz" ? "Quiz" : "Quiz 🔒";
+}
+function fmt(ms){ var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s = s % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+function tick(){
+  var b = $("tbar");
+  if (phase !== "review") { b.style.display = "none"; if (timer) { clearInterval(timer); timer = null; } return; }
+  var left = endAt - Date.now();
+  if (left <= 0) { phase = "quiz"; savePhase(); if (timer) { clearInterval(timer); timer = null; } b.style.display = "none"; updateLock(); quizTab(); window.scrollTo({top:0}); return; }
+  b.style.display = "block"; b.className = left <= 20000 ? "low" : "";
+  b.textContent = "⏱ Noch " + fmt(left) + " zum Wiederholen, danach startet das Quiz";
+  var w = $("wait"); if (w) w.textContent = fmt(left);
+}
+function startTimer(){ if (timer) clearInterval(timer); timer = setInterval(tick, 500); tick(); }
+
+/* ---------- Folien ---------- */
+function slides(){
+  if (phase === "quiz") { quizTab(); return; }
+  setTab(0); var a = clear(), s = SL[idx], sec = SEC[s.s];
+  var c = el("div", "card");
+  var m = el("div", "meta"); m.appendChild(el("span", null, "Folie " + (idx + 1) + " von " + SL.length)); m.appendChild(el("span", "chip " + sec[1], sec[0])); c.appendChild(m);
+  c.appendChild(el("h2", null, s.t));
+  var ul = el("ul", "sum"); s.b.forEach(function(x){ ul.appendChild(el("li", null, x)); }); c.appendChild(ul);
+  var mk = el("div", "merke"); mk.appendChild(el("b", null, "Merke: ")); mk.appendChild(document.createTextNode(s.m)); c.appendChild(mk);
+  if (s.g.length) {
+    var t = el("div", "terms", "Begriffe zu dieser Folie:"); t.appendChild(el("br"));
+    s.g.forEach(function(g){ var b = el("button", null, g); b.onclick = function(){ glossary(g); }; t.appendChild(b); });
+    c.appendChild(t);
+  }
+  a.appendChild(c);
+  var nav = el("div", "nav");
+  var p = el("button", "btn", "‹ Zurück"); p.onclick = function(){ if (idx > 0) { idx--; slides(); window.scrollTo({top:0}); } };
+  var n = el("button", "btn nx", idx === SL.length - 1 ? "Zum Quiz" : "Weiter ›"); n.onclick = function(){ if (idx < SL.length - 1) { idx++; slides(); window.scrollTo({top:0}); } else quizTab(); };
+  nav.appendChild(p); nav.appendChild(n); a.appendChild(nav);
+  var d = el("div", "dots");
+  SL.forEach(function(x, i){ var b = el("button", "dot " + SEC[x.s][1] + (i === idx ? " on" : ""), String(i + 1)); b.setAttribute("aria-label", "Folie " + (i + 1)); b.onclick = function(){ idx = i; slides(); window.scrollTo({top:0}); }; d.appendChild(b); });
+  a.appendChild(d);
+}
+
+/* ---------- Glossar ---------- */
+function glossary(focus){
+  if (phase === "quiz") { quizTab(); return; }
+  setTab(1); var a = clear(), c = el("div", "card");
+  c.appendChild(el("h2", null, "Glossar"));
+  var inp = el("input"); inp.type = "text"; inp.placeholder = "Begriff suchen"; inp.setAttribute("aria-label", "Begriff suchen"); c.appendChild(inp);
+  var dl = el("dl"); c.appendChild(dl); a.appendChild(c);
+  var names = Object.keys(TERMS).sort(function(x, y){ return x.localeCompare(y, "de"); });
+  function draw(q){
+    dl.innerHTML = ""; var n = 0;
+    names.forEach(function(k){
+      if (q && (k + " " + TERMS[k]).toLowerCase().indexOf(q.toLowerCase()) < 0) return;
+      var dt = el("dt", focus === k ? "hl" : "", k); dt.id = "g-" + k; dl.appendChild(dt); dl.appendChild(el("dd", null, TERMS[k])); n++;
+    });
+    if (!n) dl.appendChild(el("p", null, "Kein Begriff gefunden."));
+  }
+  draw(""); inp.oninput = function(){ draw(inp.value.trim()); };
+  if (focus) { var f = document.getElementById("g-" + focus); if (f) f.scrollIntoView({block:"center"}); } else window.scrollTo({top:0});
+}
+
+/* ---------- Quiz ---------- */
+function quizTab(){
+  setTab(2); S = null; var a = clear();
+  if (phase === "locked") { lockScreen(a); return; }
+  if (phase === "review") { waitScreen(a); return; }
+  menu(a);
+}
+function waitScreen(a){
+  var c = el("div", "card lock");
+  c.appendChild(el("div", "big", "⏱"));
+  c.appendChild(el("h2", null, "Kurze Wiederholung"));
+  c.appendChild(el("p", null, "Schau dir jetzt noch einmal alle Folien und das Glossar an. Das Quiz startet automatisch in:"));
+  var w = el("div", "big2", fmt(endAt - Date.now())); w.id = "wait"; c.appendChild(w);
+  c.appendChild(el("p", null, "Danach sind Folien und Glossar gesperrt."));
+  var b = el("button", "btn", "Zu den Folien"); b.onclick = slides; c.appendChild(b);
+  a.appendChild(c);
+}
+function lockScreen(a){
+  var c = el("div", "card lock");
+  c.appendChild(el("div", "big", "🔒"));
+  c.appendChild(el("h2", null, "Das Quiz startet nach der Präsentation"));
+  c.appendChild(el("p", null, "Den Code sagen wir dir am Ende der Präsentation. Danach hast du 2 Minuten, alle Folien noch einmal anzusehen, dann startet das Quiz."));
+  var inp = el("input"); inp.type = "text"; inp.placeholder = "Code"; inp.autocapitalize = "characters"; inp.setAttribute("aria-label", "Code"); c.appendChild(inp);
+  var err = el("div", "err"); c.appendChild(err);
+  var b = el("button", "btn", "Code eingeben und starten");
+  function check(){
+    if (inp.value.trim().toLowerCase() === CODE) { phase = "review"; endAt = Date.now() + REVIEW_MS; savePhase(); updateLock(); startTimer(); idx = 0; slides(); window.scrollTo({top:0}); }
+    else err.textContent = "Der Code stimmt nicht. Frag nach dem richtigen Code.";
+  }
+  b.onclick = check; inp.onkeydown = function(e){ if (e.key === "Enter") check(); };
+  c.appendChild(b); a.appendChild(c);
+}
+function total(){ return ROUNDS.reduce(function(n, r){ return n + r.qs.length; }, 0); }
+function attList(c, curIdx){
+  if (!ATT.length) return;
+  var h = el("div", "terms", "Deine Versuche:"); c.appendChild(h);
+  ATT.forEach(function(x, k){ var row = el("div", "res"); row.appendChild(el("span", null, (k + 1) + ". Versuch" + (k === curIdx ? " (gerade eben)" : ""))); row.appendChild(el("b", null, x.pts + " / " + x.tot)); if (k === curIdx) row.style.background = "#FFF3C4"; c.appendChild(row); });
+}
+function menu(a){
+  var c = el("div", "card"); c.appendChild(el("h2", null, "Das Quiz"));
+  c.appendChild(el("p", null, total() + " Fragen zu allen drei Teilen, alle auf einmal. Eine Antwort ist richtig. Nach jeder Antwort siehst du die Erklärung, die Punkte gibt es am Ende."));
+  attList(c, -1);
+  var b = el("button", "btn", ATT.length ? "Nochmal versuchen" : "Quiz starten"); b.style.marginTop = "14px"; b.onclick = function(){ start(-1); }; c.appendChild(b);
+  a.appendChild(c);
+}
+function start(i){
+  var qs = i >= 0 ? ROUNDS[i].qs.map(function(q){ return {q:q, r:i}; }) : [].concat.apply([], ROUNDS.map(function(r, k){ return r.qs.map(function(q){ return {q:q, r:k}; }); }));
+  S = {round:i, qs:shuffle(qs), n:0, pts:0, per:[0,0,0], cnt:[0,0,0]}; ask();
+}
+var OKS = ["Richtig!", "Genau so ist es!", "Sehr gut!", "Stimmt, gut gemerkt!", "Treffer!", "Das sitzt!", "Korrekt!", "Top, weiter so!"];
+var BADS = ["Leider falsch.", "Das war es nicht.", "Knapp daneben.", "Hier lohnt sich ein genauer Blick.", "Das war eine knifflige Frage.", "Nicht diese Antwort.", "Schade, aber jetzt weißt du es.", "Fast, schau auf die richtige Lösung."];
+var lastMsg = "";
+function pick(a){ var m; do { m = a[Math.floor(Math.random() * a.length)]; } while (m === lastMsg && a.length > 1); lastMsg = m; return m; }
+function ask(){
+  var a = clear(), cur = S.qs[S.n], q = cur.q, c = el("div", "card");
+  var m = el("div", "qm"); m.appendChild(el("span", null, "Frage " + (S.n + 1) + " von " + S.qs.length)); m.appendChild(el("span", null, "Punkte: " + S.pts)); c.appendChild(m);
+  var bar = el("div", "bar"), f = el("i"); f.style.width = (S.n / S.qs.length * 100) + "%"; bar.appendChild(f); c.appendChild(bar);
+  c.appendChild(el("p", "q", q.q));
+  var opts = shuffle([{t:q.a, ok:true}].concat(q.w.map(function(x){ return {t:x, ok:false}; }))), box = el("div"), done = false;
+  opts.forEach(function(o){
+    var b = el("button", "opt", o.t);
+    b.onclick = function(){
+      if (done) return; done = true;
+      var bs = box.children; for (var k = 0; k < bs.length; k++) { bs[k].disabled = true; if (opts[k].ok) bs[k].classList.add("ok"); }
+      if (!o.ok) b.classList.add("bad");
+      S.cnt[cur.r]++; if (o.ok) { S.pts++; S.per[cur.r]++; }
+      var fb = el("div", "fb"); fb.appendChild(el("b", null, pick(o.ok ? OKS : BADS))); fb.appendChild(document.createTextNode(q.e)); c.appendChild(fb);
+      var nx = el("button", "btn", S.n + 1 < S.qs.length ? "Nächste Frage" : "Ergebnis ansehen"); nx.style.marginTop = "14px";
+      nx.onclick = function(){ S.n++; if (S.n < S.qs.length) ask(); else result(); }; c.appendChild(nx);
+      nx.scrollIntoView({block:"nearest", behavior:"smooth"});
+    };
+    box.appendChild(b);
+  });
+  c.appendChild(box); a.appendChild(c); window.scrollTo({top:0});
+}
+function result(){
+  var a = clear(), c = el("div", "card"), tot = S.qs.length;
+  c.appendChild(el("h2", null, "Geschafft! " + (ATT.length + 1) + ". Versuch")); c.appendChild(el("p", "score", S.pts + " / " + tot));
+  c.appendChild(el("p", null, S.pts === tot ? "Perfekt, alles richtig." : S.pts >= tot * 0.7 ? "Stark, du hast den Stoff gut verstanden." : S.pts >= tot * 0.4 ? "Solide. Ein paar Begriffe sitzen noch nicht ganz." : "Noch Luft nach oben. Versuch es gleich nochmal."));
+  ROUNDS.forEach(function(r, i){ if (S.cnt[i]) { var row = el("div", "res"); row.appendChild(el("span", null, r.name)); row.appendChild(el("b", null, S.per[i] + " / " + S.cnt[i])); c.appendChild(row); } });
+  ATT.push({pts: S.pts, tot: tot}); try { localStorage.setItem("bg-att", JSON.stringify(ATT)); } catch(e) {}
+  attList(c, ATT.length - 1);
+  var again = el("button", "btn", "Nochmal versuchen"); again.style.marginTop = "14px"; again.onclick = function(){ start(-1); }; c.appendChild(again);
+  a.appendChild(c); window.scrollTo({top:0});
+}
+
+tabEls[0].onclick = slides; tabEls[1].onclick = function(){ glossary(); }; tabEls[2].onclick = quizTab;
+updateLock(); if (phase === "review") startTimer(); if (phase === "quiz") quizTab(); else slides();
+</script>
+</body>
+</html>
